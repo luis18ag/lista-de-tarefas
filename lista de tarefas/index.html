@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tarefas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+
+    let tarefas = []
+    function adicionarTarefa(){
+        tarefas.push(prompt("Digite sua tarefa"))
+    }
+
+   function excluirTarefa() {
+    const tarefa = prompt("Digite a tarefa que deseja excluir:");
+    const index = tarefas.indexOf(tarefa);
+    if (index > -1) {
+        tarefas.splice(index, 1);
+        listaTarefas(); 
+    } else {
+        alert("Tarefa não encontrada!");
+    }
+}
+
+    function listaTarefas(){
+        document.getElementById('listaTarefas').innerHTML = ""
+        for(x = 0; x < tarefas.length; x++){
+            document.getElementById('listaTarefas').innerHTML += "<li>" + tarefas[x] + "</li>"
+        }
+    }
+
+</script>
+<body>
+    <header class="titulo">
+        <h1>Lista de tarefas</h1>
+    </header>
+    <div class="conteiner">
+        <div class="tarefas">
+            <h2>Suas tarefas</h2>
+            <ul id="listaTarefas"></ul>
+        </div>
+        <div class="acoes">
+            <button onclick="adicionarTarefa()">Adicionar</button>
+
+            <button onclick="excluirTarefa()">Excluir</button>
+
+            <button onclick="listaTarefas()">Listar</button>
+        </div>
+    </div>
+</body>
+</html>
